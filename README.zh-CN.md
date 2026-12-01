@@ -1,0 +1,79 @@
+# pyladon-portal
+
+[English](README.md) · **简体中文** · [Français](README.fr.md) · [Español](README.es.md)
+
+[pyladon.com](https://pyladon.com) 的官网。纯静态：三个页面、一个样式表、一个脚本，
+没有构建步骤，也没有任何 CDN 与统计脚本——断网双击 `index.html` 也能完整显示。
+
+> **命名说明**：工程名最初写作 `pyladon-protal`，这里按正确拼写落成
+> **`pyladon-portal`**。站内没有任何地方依赖这个名字，若确实想要 `protal`，
+> 重命名目录与远程仓库即可。
+
+## 页面
+
+| 文件 | 内容 |
+|---|---|
+| `index.html` | 首页：定位、两条产品线、六项能力、三态判定、三步原理、行为特征、定价、FAQ |
+| `guard.html` | 免费产品 **Pyladon Guard**：监测口径、20 项自检五组、行为特征算法、运行方式、明确不做什么 |
+| `airlock.html` | 付费产品 **Pyladon Airlock**：为什么需要真隔离、四点设计、与 Guard 对照、适用边界、内测申请 |
+
+## 本地预览
+
+```bash
+cd pyladon-portal
+python -m http.server 8400 --bind 127.0.0.1
+# 打开 http://127.0.0.1:8400
+```
+
+改完样式如果浏览器还显示旧的，是缓存问题，`Ctrl+F5` 强制刷新。
+截图脚本里已显式关闭缓存（`Network.setCacheDisabled`），所以它不会遇到这个坑。
+
+## 部署
+
+任意静态托管，把本目录当作站点根：
+
+- **Cloudflare Pages / Vercel / Netlify** —— 构建命令留空，输出目录填 `.`
+- **Nginx** —— `root /var/www/pyladon-portal;`，并给 `.html` 配 `Cache-Control: no-cache`
+- **域名** —— `pyladon.com`，`www` 301 到裸域
+
+`assets/img/` 里是客户端实拍图（PNG），首屏图约 380 KB。在意首屏体积的话，
+可以先转 WebP 再替换 `<img src>`，样式不用动。
+
+## 设计约定
+
+- 色板全部在 `assets/style.css` 顶部的 `:root` 里，与客户端同源：
+  品牌 `#e85d75`、画布 `#f5f6f8`、正文 `#16181d`、边框 `#e6e8ec`
+- 不引 Google Fonts：字体栈以 `system-ui` 开头，拉丁落到 Segoe UI、中文落到微软雅黑
+- 图标全部内联 SVG（线宽 1.8–1.9），不用图标字体
+- **图片必须写 `height:auto`**：`<img>` 上带 `width`/`height` 属性、CSS 又只设
+  `width:100%` 时，浏览器会把图拉成竖条。这个坑踩过一次
+- 产品页不要堆截图。目前首页用「自检 + 行为特征」，`guard.html` 用「实时监测」
+  并注明「未开代理时不干预」
+
+## 三个仓库的关系
+
+| 仓库 | 对应 | 说明 |
+|---|---|---|
+| `pyladon-guard` | 免费产品 | 客户端本体（Python + Electron 壳），也是本站截图的来源 |
+| `pyladon-airlock` | 付费产品 | 独立虚拟机隔离，内测中 |
+| `pyladon-portal` | 官网 | 本目录，与上面两个无代码依赖 |
+
+官网下载链接指向 `github.com/pyladon/pyladon-guard/releases`，
+Airlock 的内测入口是 `mailto:airlock@pyladon.com`——换成真实表单时只需改
+`airlock.html#apply` 里的那个按钮。
+
+## 截图更新
+
+客户端 UI 改动后，重新截图并同步到 `assets/img/`：
+
+```bash
+# 在 pyladon-guard 目录下，客户端跑起来后
+node scripts/shot_page.js "http://127.0.0.1:9939/_pyladon/app?t=<token>&still=1#/overview" \
+  "../pyladon-portal/assets/img/app-overview.png" "" 1440 1000
+```
+
+`docs/shots/` 只放验收截图，不参与部署。
+
+## 许可
+
+站点内容 © 2026 Pyladon。截图展示的是 Pyladon 客户端界面。

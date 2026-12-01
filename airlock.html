@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pyladon Airlock · AI 隔离舱</title>
+<meta name="description" content="Pyladon Airlock：每次会话跑在独立虚拟机里，与宿主零共享，结束即销毁。为敏感仓库与不可信依赖准备。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d75'/%3E%3Cpath d='M16 7l7 3v6.4c0 4.3-2.9 7.1-7 8.6-4.1-1.5-7-4.3-7-8.6V10l7-3z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 20 20"><path d="M10 2.8l5.6 2.1v5c0 3.3-2.3 5.6-5.6 6.9-3.3-1.3-5.6-3.6-5.6-6.9v-5L10 2.8z"/></svg></span>
+      Pyladon<span class="sep">/</span><span class="sub">Airlock</span>
+    </a>
+    <nav class="nav">
+      <a href="guard.html">Guard</a>
+      <a href="airlock.html">Airlock</a>
+      <a href="index.html#price">定价</a>
+      <a href="index.html#faq">问答</a>
+    </nav>
+    <div class="grow"></div>
+    <div class="top-act">
+      <a class="btn btn-quiet btn-sm" href="https://github.com/pyladon/pyladon-airlock" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-pri btn-sm" href="#apply">申请内测</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="phead">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a><span class="sl">/</span>Pyladon Airlock</div>
+    <h1 style="margin-top:16px">换一台机器，<br>而不是关掉防火墙</h1>
+    <p class="lede">
+      Airlock 把每次会话放进一台独立的虚拟机：项目、依赖、凭证只存在于那一台里，
+      会话结束整台销毁。宿主与客人之间没有共享目录，也没有剪贴板通道。
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+      <a class="btn btn-pri btn-lg" href="#apply">申请内测</a>
+      <a class="btn btn-ghost btn-lg" href="guard.html">先看免费的 Guard</a>
+      <span class="tag tag-brand" style="align-self:center">内测中 · 按席位</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 为什么 ───────────────────────────────────── -->
+<section class="sec white">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <div class="eyebrow">为什么还要一台虚拟机</div>
+        <h2 class="h">Guard 能告诉你漏了，<br>但改不了那台机器</h2>
+        <p class="lede">
+          监测是在既有环境上做观测：连接绕没绕、配置干不干净、痕迹多不多。
+          可一旦某个依赖真的跑起来，它读到的仍然是你的宿主——你的
+          <span class="mono">~/.ssh</span>、你的浏览器 cookie、你的整个磁盘。
+        </p>
+        <p class="lede" style="margin-top:12px">
+          这时候「收紧配置」是一条很长、很容易漏的路。Airlock 走另一条：
+          给这次任务一台用完就扔的机器，让它在里面随便跑。
+        </p>
+      </div>
+      <div>
+        <div class="verdicts">
+          <div class="vd"><span class="tag tag-warn">既有环境</span>
+            <div><b>依赖一旦执行，权限就是你的权限</b>
+              <div class="why">能读到的文件、能拿到的凭证，和你在终端里手敲命令时完全一样。</div></div></div>
+          <div class="vd"><span class="tag tag-ok">Airlock</span>
+            <div><b>依赖只能碰到那一台虚拟机</b>
+              <div class="why">宿主目录不挂载，凭证不注入，结束销毁，下一次从干净镜像开始。</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 四点 ─────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">设计</div>
+    <h2 class="h">四件事，缺一不可</h2>
+    <div class="grid2">
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><rect x="3" y="4.4" width="14" height="9.4" rx="1.6"/><path d="M7 16.6h6M10 13.8v2.8"/></svg></div>
+        <h3>一次会话 = 一台虚拟机</h3>
+        <p>基于宿主原生虚拟化，按需启动，不是共享的长驻环境。任务之间互不可见。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M10 3v14M4 6.6l12 6.8M16 6.6L4 13.4"/></svg></div>
+        <h3>与宿主零共享</h3>
+        <p>不挂载宿主目录，不共享剪贴板，不转发 SSH agent，不透传环境变量。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M5 6.5h10l-1 10H6l-1-10z"/><path d="M7.6 6.5V4.8a2.4 2.4 0 014.8 0v1.7"/></svg></div>
+        <h3>结束即销毁</h3>
+        <p>会话停止后磁盘一并删除。凭证用一次性的，下次重新签发，不复用旧的。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3.4 10h13.2M10 3a13 13 0 010 14M10 3a13 13 0 000 14"/></svg></div>
+        <h3>出口与 DNS 受控</h3>
+        <p>按任务授权出口，默认只放行必要端点；DNS 走受控解析，不继承宿主设置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 对照 ─────────────────────────────────────── -->
+<section class="sec white">
+  <div class="wrap">
+    <div class="eyebrow">对照</div>
+    <h2 class="h">同一个口径，两种手段</h2>
+    <table class="compare">
+      <thead><tr><th></th><th>Pyladon Guard</th><th>Pyladon Airlock</th></tr></thead>
+      <tbody>
+        <tr><td>运行位置</td><td>宿主，只读观测</td><td>独立虚拟机</td></tr>
+        <tr><td>能不能拦住依赖读宿主文件</td><td>不能，只能记录</td><td>能，宿主根本不在里面</td></tr>
+        <tr><td>环境残留</td><td>需要自己清理</td><td>随会话销毁</td></tr>
+        <tr><td>性能开销</td><td>接近零</td><td>虚拟机启动与磁盘开销，按任务规模</td></tr>
+        <tr><td>适合</td><td>日常使用、排查泄漏</td><td>敏感仓库、第三方依赖、不可信脚本</td></tr>
+        <tr><td>价格</td><td><b>免费</b></td><td>按席位订阅</td></tr>
+      </tbody>
+    </table>
+    <p class="lede" style="margin-top:20px">
+      两者用的是同一套判定口径：Airlock 里同样跑 Guard 的监测，只是这次它看到的是虚拟机内部。
+    </p>
+  </div>
+</section>
+
+<!-- ── 适用 ─────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow">适用</div>
+        <h2 class="h">什么时候值得开一台</h2>
+        <ul class="line" style="border:none;padding:0;background:transparent;margin-top:20px">
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>要跑来源不明的脚本、安装包或 MCP 服务</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>仓库涉密，不能让它在你的日常环境里落地</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>同时跑多个互不信任的任务，需要互不可见</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>要给别人演示，又不想暴露自己的机器</li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow">不适用</div>
+        <h2 class="h">什么时候 Guard 就够</h2>
+        <ul class="line" style="border:none;padding:0;background:transparent;margin-top:20px">
+          <li><svg viewBox="0 0 20 20" style="stroke:var(--ink-4)"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>只是想知道本机有没有绕路的连接</li>
+          <li><svg viewBox="0 0 20 20" style="stroke:var(--ink-4)"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>需要频繁读写宿主仓库，隔离会拖慢节奏</li>
+          <li><svg viewBox="0 0 20 20" style="stroke:var(--ink-4)"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>机器本身跑不动虚拟化</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 申请 ─────────────────────────────────────── -->
+<section class="sec white" id="apply">
+  <div class="wrap wrap-narrow">
+    <div class="eyebrow">内测</div>
+    <h2 class="h">申请一台试试</h2>
+    <p class="lede">
+      内测按席位开放，会先聊清楚你的场景再开。发邮件时带上下面几项，回复会快很多。
+    </p>
+    <div class="grid2" style="margin-top:26px">
+      <div class="feat">
+        <h3>需要说明</h3>
+        <p>使用场景（跑什么、为什么要隔离）、机器配置（CPU 虚拟化是否开启）、
+          需要几个席位、能否接受每周一次的反馈。</p>
+      </div>
+      <div class="feat">
+        <h3>当前阶段</h3>
+        <p>设计已定，产品在实现。内测版会先给 Windows，功能以「跑起来、能销毁」为准，
+          暂不包含图形化的环境编排。</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+      <a class="btn btn-pri btn-lg" href="mailto:airlock@pyladon.com?subject=Airlock%20%E5%86%85%E6%B5%8B%E7%94%B3%E8%AF%B7&body=%E5%9C%BA%E6%99%AF%EF%BC%9A%0A%E6%9C%BA%E5%99%A8%E9%85%8D%E7%BD%AE%EF%BC%9A%0A%E5%B8%AD%E4%BD%8D%E6%95%B0%EF%BC%9A%0A">发邮件申请</a>
+      <a class="btn btn-ghost btn-lg" href="mailto:hello@pyladon.com">其他问题</a>
+    </div>
+    <div class="notebox" style="margin-top:24px">
+      Airlock 还处在内测阶段，本页描述的是已确定的设计目标，实现细节会随内测调整。
+      不承诺具体日期，也不接受「先付款后交付」。
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="endcta">
+      <div>
+        <h2>先用 Guard 看清，再决定要不要隔离</h2>
+        <p>Guard 免费，不需要账号；看清之后，Airlock 才有意义。</p>
+      </div>
+      <div class="act">
+        <a class="btn btn-pri btn-lg" href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">下载 Guard</a>
+        <a class="btn btn-ghost btn-lg" href="#apply">申请 Airlock</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="mark"><svg viewBox="0 0 20 20"><path d="M10 2.8l5.6 2.1v5c0 3.3-2.3 5.6-5.6 6.9-3.3-1.3-5.6-3.6-5.6-6.9v-5L10 2.8z"/></svg></span>
+          Pyladon
+        </a>
+        <p class="about">本地 AI 环境守卫。监测在本机，判定在本机，数据留在本机。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="guard.html">Pyladon Guard</a></li>
+          <li><a href="airlock.html">Pyladon Airlock</a></li>
+          <li><a href="index.html#price">定价</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="https://github.com/pyladon/pyladon-guard" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">更新日志</a></li>
+          <li><a href="index.html#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="mailto:hello@pyladon.com">hello@pyladon.com</a></li>
+          <li><a href="airlock.html#apply">内测申请</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span>© 2026 Pyladon</span>
+      <span class="grow"></span>
+      <span>pyladon.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

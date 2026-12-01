@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pyladon · 本地 AI 环境守卫</title>
+<meta name="description" content="Pyladon 在网卡层监测本机所有进程的连接，按放行/警告/拦截三态判定，并对 Claude Code、Codex、Gemini 做环境自检。数据不出本机。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d75'/%3E%3Cpath d='M16 7l7 3v6.4c0 4.3-2.9 7.1-7 8.6-4.1-1.5-7-4.3-7-8.6V10l7-3z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 20 20"><path d="M10 2.8l5.6 2.1v5c0 3.3-2.3 5.6-5.6 6.9-3.3-1.3-5.6-3.6-5.6-6.9v-5L10 2.8z"/></svg></span>
+      Pyladon<span class="sep">/</span><span class="sub">Guard</span>
+    </a>
+    <nav class="nav">
+      <a href="#lines">产品</a>
+      <a href="#features">能力</a>
+      <a href="#how">原理</a>
+      <a href="#price">定价</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <div class="grow"></div>
+    <div class="top-act">
+      <a class="btn btn-quiet btn-sm" href="https://github.com/pyladon/pyladon-guard" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-pri btn-sm" href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">免费下载</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 首屏 ─────────────────────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow"><i></i>本地 AI 环境守卫</div>
+      <h1>你的 AI 编程工具，<br><em>正在往外面说多少</em>？</h1>
+      <p class="lede">
+        Pyladon 站在网卡层，看本机所有进程的每一条 TCP / UDP 连接，
+        按「放行 / 警告 / 拦截」逐条给结论，并把每条放行的理由写清楚。
+        不改你的环境变量，不接管流量，数据不出本机。
+      </p>
+      <div class="hero-act">
+        <a class="btn btn-pri btn-lg" href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 20 20"><path d="M10 3v9m0 0l3.2-3.2M10 12L6.8 8.8M4 15.5h12"/></svg>
+          下载 Pyladon Guard
+        </a>
+        <a class="btn btn-ghost btn-lg" href="airlock.html">了解 Airlock</a>
+      </div>
+      <p class="hero-note">
+        免费 · Windows 10/11 · 单文件<br>
+        检测不需要管理员；要自动断开连接才需要<span class="mono">以管理员运行</span>
+      </p>
+      <div class="clients">
+        <span>已适配</span>
+        <b>Claude Code</b><b>Codex</b><b>Gemini CLI</b>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="assets/img/app-selfcheck.png" alt="Pyladon Guard 环境自检页面" width="2880" height="1800">
+      <div class="shot-cap"><span class="dot"></span>环境自检 · 20 项实测 · 只读<span class="grow"></span>v0.10.0</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 两条产品线 ───────────────────────────────── -->
+<section class="sec" id="lines">
+  <div class="wrap">
+    <div class="eyebrow">产品线</div>
+    <h2 class="h">两件事，两个产品</h2>
+    <p class="lede">
+      监测和隔离不是同一个功能的深浅，而是两种不同手段：一个告诉你哪里漏了，
+      一个直接把整个环境换掉。所以它们各有名字，而不是免费版与专业版。
+    </p>
+
+    <div class="lines">
+      <article class="line">
+        <div class="line-head">
+          <h3>Pyladon Guard</h3>
+          <span class="tag tag-ok">免费</span>
+        </div>
+        <p>看住出口。在你现有环境里工作，只负责观测、判定与记录，改动最小。</p>
+        <div class="kicker">适合：日常使用，想知道有没有绕路的流量</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>网卡级监测，覆盖全部进程，不靠关键字</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>20 项环境自检，标注能被 L0–L3 哪一层消除</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>token 时段分布与作息一致性，支持三端</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-pri" href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">免费下载</a>
+          <span class="hint">永久免费，不需要账号</span>
+        </div>
+      </article>
+
+      <article class="line paid">
+        <div class="line-head">
+          <h3>Pyladon Airlock</h3>
+          <span class="tag tag-brand">内测</span>
+        </div>
+        <p>换环境。每次会话跑在独立虚拟机里，结束即销毁，宿主与客人之间没有共享目录。</p>
+        <div class="kicker">适合：敏感仓库、第三方依赖、不可信脚本</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>独立虚拟机，与宿主零共享</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>会话结束即销毁，不留凭证与会话历史</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>出口与 DNS 受控，按任务授权</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-ghost" href="airlock.html">查看详情</a>
+          <span class="hint">内测申请制</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── 能力 ─────────────────────────────────────── -->
+<section class="sec white" id="features">
+  <div class="wrap">
+    <div class="eyebrow">能力</div>
+    <h2 class="h">六件事，都做在本地</h2>
+    <p class="lede">没有云端账号，没有遥测开关，也没有「为了改进产品」的默认勾选。</p>
+
+    <div class="grid3">
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M2.5 10h3l2.2-5.2 3.4 10.4L13.6 10h3.9"/></svg></div>
+        <h3>网卡级监听</h3>
+        <p>读系统连接表，看全部进程的 TCP / UDP。浏览器、脚本、子进程一视同仁，不依赖进程名匹配。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M10 3.2l6 2.2v5c0 3.5-2.5 6-6 7.4-3.5-1.4-6-3.9-6-7.4v-5l6-2.2z"/><path d="M7.4 10.2l1.7 1.7 3.4-3.4"/></svg></div>
+        <h3>三态判定</h3>
+        <p>放行、警告、拦截。放行必须带理由：回环、内网、走代理、TUN 接管、或代理未开。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M4 16V9m4 7V5m4 11v-5m4 5V7"/></svg></div>
+        <h3>环境自检</h3>
+        <p>20 项只读检查，五个问题域，按 L0–L3 标注能被哪一层隔离消除，不把所有问题都算成「风险」。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6.2V10l2.6 1.6"/></svg></div>
+        <h3>行为特征</h3>
+        <p>从本地会话记录里统计 token 用量、使用时段与高峰，判断是否与所在时区的作息对得上。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M10 3v14M4 7.2l12 5.6M16 7.2L4 12.8"/></svg></div>
+        <h3>冻结进程</h3>
+        <p>命中高危规则时冻结对应主体，可一键解除。没有管理员权限时只记录，不假装能拦。</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 20 20"><path d="M6 3.5h8a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2v-9a2 2 0 012-2z"/><path d="M7.5 8h5M7.5 11h3.4"/></svg></div>
+        <h3>零配置</h3>
+        <p>不改 <span class="mono">ANTHROPIC_BASE_URL</span>，不设 <span class="mono">HTTPS_PROXY</span>。装上就能看，卸掉不留痕。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 三态 ─────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <div class="eyebrow">判定</div>
+        <h2 class="h">「放行」也要给理由</h2>
+        <p class="lede">
+          安全工具最容易犯的错，是把一切正常流量都算成威胁，用户看两天就不看了。
+          Pyladon 只对「本机以为走了代理、实际直连」这一类情况报警，
+          其余一律写明为什么放行。
+        </p>
+        <dl class="kv">
+          <dt>监测范围</dt><dd>全部进程 · TCP + UDP</dd>
+          <dt>判定依据</dt><dd>本地 / 远端地址、端口、系统代理状态、TUN 接管</dd>
+          <dt>不支持</dt><dd>HTTPS 内容解密（不需要，也不做）</dd>
+        </dl>
+      </div>
+      <div>
+        <div class="verdicts">
+          <div class="vd">
+            <span class="tag tag-ok">放行</span>
+            <div><b>回环 / 内网 / 走代理 / 经 TUN</b>
+              <div class="why">理由随记录写入日志，事后可查为什么这条没报。</div></div>
+          </div>
+          <div class="vd">
+            <span class="tag tag-warn">警告</span>
+            <div><b>代理已开、连接却直连公网</b>
+              <div class="why">典型是客户端绕过了系统代理，或 PAC 规则把它漏了。</div></div>
+          </div>
+          <div class="vd">
+            <span class="tag tag-risk">拦截</span>
+            <div><b>命中高危规则，且允许断开</b>
+              <div class="why">仅在开启「自动断开」且有管理员权限时执行，否则只记录。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 原理 ─────────────────────────────────────── -->
+<section class="sec white" id="how">
+  <div class="wrap">
+    <div class="eyebrow">原理</div>
+    <h2 class="h">三步，一条连接都不转发</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01 / 采集</div>
+        <h3>读系统连接表</h3>
+        <p>每秒一次，取全部进程的已建立连接与监听端口。不做 MITM，不装证书，不改路由。</p>
+      </div>
+      <div class="step">
+        <div class="n">02 / 判定</div>
+        <h3>比对出口事实</h3>
+        <p>把连接与当前代理 / TUN 状态对齐：该走代理的走了吗？该被 TUN 接管的接管了吗？</p>
+      </div>
+      <div class="step">
+        <div class="n">03 / 处置</div>
+        <h3>记录、提醒、断开</h3>
+        <p>写日志 → 需要时弹通知 → 允许时断开连接。每一步都可回看，不做静默处理。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 行为特征 ─────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <div class="eyebrow">行为特征</div>
+        <h2 class="h">你几点在用，它也知道</h2>
+        <p class="lede">
+          从 Claude Code、Codex、Gemini 的本地会话记录里统计 token 消耗，
+          按本地时区画出 24 小时分布，找出 3 小时高峰窗口，
+          再和所在地区的作息基线比对。
+        </p>
+        <ul class="line" style="border:none;padding:0;background:transparent;margin-top:18px">
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>三端口径分开算：Anthropic 的 input 不含缓存，OpenAI 的含</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>高峰落在凌晨时会提示「疑似跨时区」，而不是直接判熬夜</li>
+        </ul>
+        <a class="btn btn-ghost" style="margin-top:20px" href="guard.html#behavior">看它怎么算</a>
+      </div>
+      <div class="shot">
+        <img src="assets/img/app-behavior.png" alt="行为特征页面：24 小时 token 分布与作息评估" width="2880" height="2240">
+        <div class="shot-cap"><span class="dot"></span>行为特征 · 24 小时分布 · 作息一致性</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 定价 ─────────────────────────────────────── -->
+<section class="sec white" id="price">
+  <div class="wrap">
+    <div class="eyebrow">定价</div>
+    <h2 class="h">一个免费，一个按需</h2>
+    <p class="lede">Guard 不收钱，也不做功能阉割；Airlock 面向需要真隔离的场景，按席位订阅。</p>
+
+    <div class="prices">
+      <div class="price">
+        <div class="name">Pyladon Guard <span class="tag tag-ok">免费</span></div>
+        <div class="amount"><b>¥0</b><span>永久 · 不需要账号</span></div>
+        <p class="desc">本地监测与环境自检，一个人一台机器够用。</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>网卡级监测与三态判定</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>20 项环境自检，24 小时自动复检可关</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>token 时段与作息评估</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>Claude Code / Codex / Gemini 三端</li>
+        </ul>
+        <div class="cta"><a class="btn btn-pri" style="width:100%" href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">下载</a></div>
+      </div>
+
+      <div class="price hot">
+        <div class="name">Pyladon Airlock <span class="tag tag-brand">内测</span></div>
+        <div class="amount"><b>内测</b><span>按席位 · 申请制</span></div>
+        <p class="desc">独立虚拟机隔离，适合敏感仓库与不可信依赖。</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>每次会话一台独立虚拟机</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>与宿主零共享，结束即销毁</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>出口与 DNS 受控，按任务授权</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>与 Guard 共用同一套判定口径</li>
+        </ul>
+        <div class="cta"><a class="btn btn-ghost" style="width:100%" href="airlock.html#apply">申请内测</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────── -->
+<section class="sec" id="faq">
+  <div class="wrap wrap-narrow">
+    <div class="eyebrow">问答</div>
+    <h2 class="h">常见问题</h2>
+    <div class="faq">
+      <details open>
+        <summary>需要改环境变量或开代理吗？</summary>
+        <div class="a">不需要，而且不建议。Pyladon 不是代理，监听在网卡层；把
+          <code>ANTHROPIC_BASE_URL</code> 指向它只会得到一条「这里不是代理」的错误。</div>
+      </details>
+      <details>
+        <summary>会把我的数据传到云端吗？</summary>
+        <div class="a">不会。程序只读本机连接表、配置文件和本地会话记录，没有上传通道，
+          也没有账号体系。断网状态下功能完整。</div>
+      </details>
+      <details>
+        <summary>为什么检测不需要管理员，断开却需要？</summary>
+        <div class="a">读连接表是普通权限就能做的事；终止连接要动系统网络栈。
+          没有管理员权限时，拦截结论会退化成「记录 + 提醒」，界面会明确写出来，不会假装拦住了。</div>
+      </details>
+      <details>
+        <summary>支持哪些客户端？以后会加吗？</summary>
+        <div class="a">Claude Code、Codex、Gemini CLI 已适配。监测本身与客户端无关，
+          看的是全部进程；「适配」指的是配置位置、环境变量键、官方端点和自检文案。
+          新增一款只需要加一份档案文件。</div>
+      </details>
+      <details>
+        <summary>Airlock 和 Guard 是什么关系？</summary>
+        <div class="a">同一套判定口径，两种手段。Guard 在现有环境里看住出口；
+          Airlock 把整台机器换成一次性虚拟机，从根上不共享宿主环境。两个可以一起用。</div>
+      </details>
+      <details>
+        <summary>和系统代理、TUN 会不会打架？</summary>
+        <div class="a">不会。它读取代理与 TUN 的当前状态作为判定依据，本身不接管流量，
+          也不修改任何代理设置。代理开了就按「应该走代理」来判，关了就按直连判。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ── 收尾 ─────────────────────────────────────── -->
+<section class="sec tight">
+  <div class="wrap">
+    <div class="endcta">
+      <div>
+        <h2>先看清楚，再决定要不要隔离</h2>
+        <p>Guard 免费，装上五分钟就能看到本机到底有哪些连接没走你以为的那条路。</p>
+      </div>
+      <div class="act">
+        <a class="btn btn-pri btn-lg" href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">下载 Guard</a>
+        <a class="btn btn-ghost btn-lg" href="airlock.html">了解 Airlock</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="mark"><svg viewBox="0 0 20 20"><path d="M10 2.8l5.6 2.1v5c0 3.3-2.3 5.6-5.6 6.9-3.3-1.3-5.6-3.6-5.6-6.9v-5L10 2.8z"/></svg></span>
+          Pyladon
+        </a>
+        <p class="about">本地 AI 环境守卫。监测在本机，判定在本机，数据留在本机。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="guard.html">Pyladon Guard</a></li>
+          <li><a href="airlock.html">Pyladon Airlock</a></li>
+          <li><a href="index.html#price">定价</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="https://github.com/pyladon/pyladon-guard" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/pyladon/pyladon-guard/releases" target="_blank" rel="noopener">更新日志</a></li>
+          <li><a href="index.html#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="mailto:hello@pyladon.com">hello@pyladon.com</a></li>
+          <li><a href="airlock.html#apply">内测申请</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span>© 2026 Pyladon</span>
+      <span class="grow"></span>
+      <span>pyladon.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

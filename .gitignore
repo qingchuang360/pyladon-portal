@@ -1,0 +1,6 @@
+# 截图工具的临时浏览器配置
+.chrome-profile*/
+**/.chrome-profile*/
+**/.cp/
+.DS_Store
+Thumbs.db

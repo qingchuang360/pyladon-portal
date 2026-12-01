@@ -58,7 +58,7 @@ python -m http.server 8400 --bind 127.0.0.1
 | `pyladon-airlock` | 付费产品 | 独立虚拟机隔离，内测中 |
 | `pyladon-portal` | 官网 | 本目录，与上面两个无代码依赖 |
 
-官网下载链接指向 `github.com/qingchuang360/pyladon-guard/releases`，
+官网下载链接指向 `github.com/qingchuang360/pyladon-guard/releases/latest`，
 Airlock 的内测入口是 `mailto:airlock@pyladon.com`——换成真实表单时只需改
 `airlock.html#apply` 里的那个按钮。
 

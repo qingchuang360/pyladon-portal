@@ -64,7 +64,7 @@ changes required.
 | `pyladon-airlock` | Paid product | Per-session VM isolation, in private beta |
 | `pyladon-portal` | Website | This repository; no code dependency on the other two |
 
-Download links point at `github.com/qingchuang360/pyladon-guard/releases`. The Airlock
+Download links point at `github.com/qingchuang360/pyladon-guard/releases/latest`. The Airlock
 beta entry point is `mailto:airlock@pyladon.com`; wire it to a real form by
 replacing the button in `airlock.html#apply`.
 

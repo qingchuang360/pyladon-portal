@@ -65,7 +65,7 @@ affichage compte — aucune modification CSS n'est nécessaire.
 | `pyladon-airlock` | Produit payant | Isolation par machine virtuelle, bêta privée |
 | `pyladon-portal` | Site web | Ce dépôt ; aucune dépendance de code avec les deux autres |
 
-Les liens de téléchargement pointent vers `github.com/qingchuang360/pyladon-guard/releases`.
+Les liens de téléchargement pointent vers `github.com/qingchuang360/pyladon-guard/releases/latest`.
 L'entrée de la bêta Airlock est `mailto:airlock@pyladon.com` ; remplacez le bouton dans
 `airlock.html#apply` pour brancher un vrai formulaire.
 

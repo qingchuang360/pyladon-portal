@@ -64,7 +64,7 @@ falta tocar el CSS.
 | `pyladon-airlock` | Producto de pago | Aislamiento por máquina virtual, beta privada |
 | `pyladon-portal` | Sitio web | Este repositorio; sin dependencias de código con los otros dos |
 
-Los enlaces de descarga apuntan a `github.com/qingchuang360/pyladon-guard/releases`.
+Los enlaces de descarga apuntan a `github.com/qingchuang360/pyladon-guard/releases/latest`.
 La entrada de la beta de Airlock es `mailto:airlock@pyladon.com`; sustituya el botón en
 `airlock.html#apply` para conectar un formulario real.
 

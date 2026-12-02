@@ -50,6 +50,43 @@ python -m http.server 8400 --bind 127.0.0.1
 - 产品页不要堆截图。目前首页用「自检 + 行为特征」，`guard.html` 用「实时监测」
   并注明「未开代理时不干预」
 
+## 更新了却看不到？先看缓存
+
+GitHub Pages 的缓存策略是固定的，改完推送不等于用户马上看到：
+
+| 资源 | 响应头 | 含义 |
+|---|---|---|
+| HTML | `Cache-Control: max-age=600` | 浏览器 10 分钟内不重新请求 |
+| CSS | `Cache-Control: max-age=14400` | **4 小时**，改样式最容易被卡住 |
+| 图片 | 按 URL 缓存 | URL 不变就永远取旧的 |
+
+`pyladon.com` 前面还叠了一层 Cloudflare 代理（`Server: cloudflare`），会再加一层边缘缓存。
+
+**本项目的做法**：所有资源引用都带 `?v=<版本>`，改样式或换截图时跑一次
+
+```bash
+python scripts/version.py 0.11.0
+```
+
+它会把 `style.css`、`app.js`、`img/*.png` 的 `?v=` 统一更新，并改写页脚的
+`build 2026-12-02 · v0.11.0`。URL 变了，浏览器与 CDN 都必须重新取，等于绕开缓存。
+
+页脚那行构建标记还有个用处：**你自己能确认当前看到的是哪一版**。看不到它更新，
+就是还没拿到新 HTML，按 `Ctrl+F5`（或手机端清站点数据）。
+
+### 强制 HTTPS 开不起来的原因
+
+GitHub Pages 的自定义域名证书由 GitHub 签发。如果 DNS 在 Cloudflare 且**代理开着**
+（橙色云），GitHub 无法完成域名验证，`https_enforced` 就一直返回
+`The certificate does not exist yet`。
+
+两条路，二选一：
+
+- **关掉 Cloudflare 代理**（灰云），让 `pyladon.com` 直接 CNAME 到
+  `qingchuang360.github.io`，几分钟后 GitHub 自动签发证书，再去 Pages 设置勾 Enforce HTTPS
+- **保留 Cloudflare 代理**，在 CF 后台开 `Always Use HTTPS`，并给 HTML 设
+  `Cache-Control: max-age=0, must-revalidate` 的 Cache Rule
+
 ## 三个仓库的关系
 
 | 仓库 | 对应 | 说明 |

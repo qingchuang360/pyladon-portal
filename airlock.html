@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pyladon Airlock · AI 隔离舱</title>
-<meta name="description" content="Pyladon Airlock：每次会话跑在独立虚拟机里，与宿主零共享，结束即销毁。为敏感仓库与不可信依赖准备。">
+<meta name="description" content="Pyladon Airlock：每次会话一台当地虚拟机，时区、语言、出口随地区设定，结束即销毁，与宿主零共享。为需要稳定地区环境的账号准备。">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d75'/%3E%3Cpath d='M16 7l7 3v6.4c0 4.3-2.9 7.1-7 8.6-4.1-1.5-7-4.3-7-8.6V10l7-3z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 </head>
@@ -37,8 +37,9 @@
     <div class="crumb"><a href="index.html">首页</a><span class="sl">/</span>Pyladon Airlock</div>
     <h1 style="margin-top:16px">换一台机器，<br>而不是关掉防火墙</h1>
     <p class="lede">
-      Airlock 把每次会话放进一台独立的虚拟机：项目、依赖、凭证只存在于那一台里，
-      会话结束整台销毁。宿主与客人之间没有共享目录，也没有剪贴板通道。
+      Airlock 把每次会话放进一台独立的虚拟机：时区、系统语言、出口都按目标地区设定，
+      项目、依赖、凭证只存在于那一台里，会话结束整台销毁。
+      宿主与客人之间没有共享目录，也没有剪贴板通道。
     </p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
       <a class="btn btn-pri btn-lg" href="#apply">申请内测</a>
@@ -102,8 +103,8 @@
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3.4 10h13.2M10 3a13 13 0 010 14M10 3a13 13 0 000 14"/></svg></div>
-        <h3>出口与 DNS 受控</h3>
-        <p>按任务授权出口，默认只放行必要端点；DNS 走受控解析，不继承宿主设置。</p>
+        <h3>整机随地区设定</h3>
+        <p>时区、系统语言、出口与 DNS 一起按目标地区配置，不用逐项改宿主；DNS 走受控解析。</p>
       </div>
     </div>
   </div>
@@ -119,6 +120,7 @@
       <tbody>
         <tr><td>运行位置</td><td>宿主，只读观测</td><td>独立虚拟机</td></tr>
         <tr><td>能不能拦住依赖读宿主文件</td><td>不能，只能记录</td><td>能，宿主根本不在里面</td></tr>
+        <tr><td>地区一致性</td><td>只能检查，改不改由你决定</td><td>时区 / 语言 / 出口整机就位</td></tr>
         <tr><td>环境残留</td><td>需要自己清理</td><td>随会话销毁</td></tr>
         <tr><td>性能开销</td><td>接近零</td><td>虚拟机启动与磁盘开销，按任务规模</td></tr>
         <tr><td>适合</td><td>日常使用、排查泄漏</td><td>敏感仓库、第三方依赖、不可信脚本</td></tr>
@@ -142,7 +144,7 @@
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>要跑来源不明的脚本、安装包或 MCP 服务</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>仓库涉密，不能让它在你的日常环境里落地</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>同时跑多个互不信任的任务，需要互不可见</li>
-          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>要给别人演示，又不想暴露自己的机器</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>账号要求严格的地区环境，宿主又不方便改时区与语言</li>
         </ul>
       </div>
       <div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pyladon Guard · 本地 AI 环境守卫</title>
-<meta name="description" content="Pyladon Guard：网卡级三态监测、20 项环境自检、token 时段与作息一致性。免费，Windows 免安装绿色版，数据不出本机。">
+<meta name="description" content="Pyladon Guard：11 个地区基线、21 项环境自检、网卡级三态监测与 token 时段分析。声明账号所在地区，逐项比对该地区普通用户的时区、语言与作息。">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d75'/%3E%3Cpath d='M16 7l7 3v6.4c0 4.3-2.9 7.1-7 8.6-4.1-1.5-7-4.3-7-8.6V10l7-3z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 </head>
@@ -37,13 +37,13 @@
     <div class="crumb"><a href="index.html">首页</a><span class="sl">/</span>Pyladon Guard</div>
     <h1 style="margin-top:16px">看住出口，不改环境</h1>
     <p class="lede">
-      在你已有的环境里工作：读出全部进程的连接，判断谁没走你以为的那条路，
-      再把本机环境里那些「客户端能看到、但你没注意」的痕迹列清楚。
+      在你已有的环境里工作：先声明这个账号属于哪个地区，再逐项比对该地区普通用户的
+      时区范围、系统语言与作息；同时读出全部进程的连接，判断谁没走你以为的那条路。
     </p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
       <a class="btn btn-pri btn-lg" href="https://github.com/qingchuang360/pyladon-guard/releases/latest" target="_blank" rel="noopener">下载 Windows 版</a>
       <a class="btn btn-ghost btn-lg" href="#install">怎么运行</a>
-      <span class="tag tag-mute" style="align-self:center">v0.10.0 · 免安装 · 约 24 MB</span>
+      <span class="tag tag-mute" style="align-self:center">v0.11.0 · 免安装 · 约 24 MB</span>
     </div>
   </div>
 </section>
@@ -98,7 +98,7 @@
 <section class="sec">
   <div class="wrap">
     <div class="eyebrow">环境自检</div>
-    <h2 class="h">20 项只读检查，分五个问题域</h2>
+    <h2 class="h">21 项只读检查，分五个问题域</h2>
     <p class="lede">
       不是为了凑一个「风险分」，而是回答：这台机器的环境里，有哪些东西会让
       客户端看起来不像一个普通用户。每项都标注能被哪一层隔离消除。
@@ -109,13 +109,18 @@
       <tbody>
         <tr><td><b>出口与解析</b></td><td>系统代理、DNS 归属、hosts 条目、公网 IPv6、代理环境变量</td><td class="mono">5</td></tr>
         <tr><td><b>身份与硬件</b></td><td>路径里的个人信息、硬件标识暴露面、硬件资源、屏幕分辨率、自动化特征</td><td class="mono">5</td></tr>
-        <tr><td><b>区域与时间</b></td><td>时区自洽、系统语言与 locale、系统时钟</td><td class="mono">3</td></tr>
+        <tr><td><b>区域与时间</b></td><td>地区与声明一致性、时区自洽、系统语言与 locale、系统时钟</td><td class="mono">4</td></tr>
         <tr><td><b>客户端与配置</b></td><td>环境变量、端点是否被改到第三方、配置目录隔离、CLI 版本、全局 Git 身份</td><td class="mono">5</td></tr>
         <tr><td><b>运行条件</b></td><td>运行权限、本机代理客户端</td><td class="mono">2</td></tr>
       </tbody>
     </table>
 
-    <p class="lede" style="margin-top:26px">
+    <p class="lede" style="margin-top:20px">
+      其中权重最高的一项是<b>地区与声明一致性</b>（w9）：本机 UTC 偏移是否落在声明地区的范围内、
+      系统语言是否是当地常用语言。两项同时不符判为风险——因为平台看到的就是这种组合。
+    </p>
+
+    <p class="lede" style="margin-top:14px">
       每条结论还带一个隔离层级：<b>L0</b> 配置隔离、<b>L1</b> 出口绑定、
       <b>L2</b> 身份补丁、<b>L3</b> 机器隔离。同一项在 L0 能消除的，就不该在 L3 上重复处理。
       分数只统计本机能实测的项，未测项不计入分母——不会因为「没测到」而显得安全。
@@ -145,7 +150,8 @@
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 20 20"><path d="M10 3.2l6 2.2v5c0 3.5-2.5 6-6 7.4-3.5-1.4-6-3.9-6-7.4v-5l6-2.2z"/><path d="M7.2 10.2l2 2 3.8-4"/></svg></div>
         <h3>作息一致性</h3>
-        <p>按所在时区选作息基线，给出 0–100 的一致性分；样本少于 3 天时明确写「仅供参考」。</p>
+        <p>时间戳先换算到目标地区的当地时间，再与当地工作 / 午休 / 睡眠三段比对；
+          样本少于 3 天时明确写「仅供参考」。</p>
       </div>
     </div>
 
@@ -160,7 +166,7 @@
 
     <div class="shot" style="margin-top:24px">
       <img src="assets/img/app-behavior.png" alt="行为特征页面" width="2880" height="2240">
-      <div class="shot-cap"><span class="dot"></span>三端可切，口径分开算</div>
+      <div class="shot-cap"><span class="dot"></span>三端可切 · 时间按目标地区换算</div>
     </div>
   </div>
 </section>

@@ -38,10 +38,10 @@
   <div class="wrap">
     <div class="txt">
       <div class="eyebrow"><i></i>本地 AI 环境守卫</div>
-      <h1>你的 AI 编程工具，<br><em>正在往外面说多少</em>？</h1>
+      <h1>让每个账号，<br>都像<em>当地人</em>在用</h1>
       <p class="lede">
-        Pyladon 站在网卡层，看本机所有进程的每一条 TCP / UDP 连接，
-        按「放行 / 警告 / 拦截」逐条给结论，并把每条放行的理由写清楚。
+        Pyladon 把防封拆成两件事：<b>Guard</b> 检查这台机器像不像它声明地区的普通用户——
+        时区、语言、活跃时段逐项比对；<b>Airlock</b> 直接把每次会话放进一台当地机器。
         不改你的环境变量，不接管流量，数据不出本机。
       </p>
       <div class="hero-act">
@@ -53,7 +53,8 @@
       </div>
       <p class="hero-note">
         免费 · Windows 10/11 · 免安装<br>
-        检测不需要管理员；要自动断开连接才需要<span class="mono">以管理员运行</span>
+        检测不需要管理员；要自动断开连接才需要<span class="mono">以管理员运行</span><br>
+        11 个地区基线 · 时区 / 语言 / 作息逐项比对
       </p>
       <div class="clients">
         <span>已适配</span>
@@ -62,7 +63,7 @@
     </div>
     <div class="shot">
       <img src="assets/img/app-selfcheck.png" alt="Pyladon Guard 环境自检页面" width="2880" height="1800">
-      <div class="shot-cap"><span class="dot"></span>环境自检 · 20 项实测 · 只读<span class="grow"></span>v0.10.0</div>
+      <div class="shot-cap"><span class="dot"></span>声明美国 · 17 项实测 · 只读<span class="grow"></span>v0.11.0</div>
     </div>
   </div>
 </section>
@@ -83,11 +84,11 @@
           <h3>Pyladon Guard</h3>
           <span class="tag tag-ok">免费</span>
         </div>
-        <p>看住出口。在你现有环境里工作，只负责观测、判定与记录，改动最小。</p>
-        <div class="kicker">适合：日常使用，想知道有没有绕路的流量</div>
+        <p>诊断环境。声明目标地区后，逐项比对该地区普通用户的时区、语言与作息，指出不一致。</p>
+        <div class="kicker">适合：日常使用，先看清这台机器像不像当地人</div>
         <ul>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>网卡级监测，覆盖全部进程，不靠关键字</li>
-          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>20 项环境自检，标注能被 L0–L3 哪一层消除</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>21 项环境自检 + 地区一致性，标注能被 L0–L3 哪一层消除</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>token 时段分布与作息一致性，支持三端</li>
         </ul>
         <div class="cta">
@@ -101,10 +102,10 @@
           <h3>Pyladon Airlock</h3>
           <span class="tag tag-brand">内测</span>
         </div>
-        <p>换环境。每次会话跑在独立虚拟机里，结束即销毁，宿主与客人之间没有共享目录。</p>
-        <div class="kicker">适合：敏感仓库、第三方依赖、不可信脚本</div>
+        <p>换机器。每次会话一台当地虚拟机：时区、语言、出口都是当地的，结束即销毁，与宿主零共享。</p>
+        <div class="kicker">适合：账号要求严格、需要长期稳定的地区环境</div>
         <ul>
-          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>独立虚拟机，与宿主零共享</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>整机时区与语言随地区设定，不用逐项改</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>会话结束即销毁，不留凭证与会话历史</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>出口与 DNS 受控，按任务授权</li>
         </ul>
@@ -137,13 +138,13 @@
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 20 20"><path d="M4 16V9m4 7V5m4 11v-5m4 5V7"/></svg></div>
-        <h3>环境自检</h3>
-        <p>20 项只读检查，五个问题域，按 L0–L3 标注能被哪一层隔离消除，不把所有问题都算成「风险」。</p>
+        <h3>地区基线</h3>
+        <p>声明目标国家后，时区范围、系统语言、活跃时段逐项比对；两者同时偏离才算高风险，不笼统给分。</p>
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6.2V10l2.6 1.6"/></svg></div>
         <h3>行为特征</h3>
-        <p>从本地会话记录里统计 token 用量、使用时段与高峰，判断是否与所在时区的作息对得上。</p>
+        <p>时间戳先换算到目标地区的当地时间再分桶——声明美国、北京时间下午在写代码，报告里就是凌晨一点。</p>
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 20 20"><path d="M10 3v14M4 7.2l12 5.6M16 7.2L4 12.8"/></svg></div>
@@ -154,6 +155,50 @@
         <div class="ico"><svg viewBox="0 0 20 20"><path d="M6 3.5h8a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2v-9a2 2 0 012-2z"/><path d="M7.5 8h5M7.5 11h3.4"/></svg></div>
         <h3>零配置</h3>
         <p>不改 <span class="mono">ANTHROPIC_BASE_URL</span>，不设 <span class="mono">HTTPS_PROXY</span>。装上就能看，卸掉不留痕。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 地区基线 ─────────────────────────────────── -->
+<section class="sec" id="region">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <div class="eyebrow">地区基线</div>
+        <h2 class="h">先声明你在哪，<br>再看像不像</h2>
+        <p class="lede">
+          防封工具最常见的失效方式，是只改了出口 IP。平台看的从来不是一个维度：
+          系统时区、系统语言、活跃时段，任何一项对不上，都在说明这台机器不在它声称的地方。
+        </p>
+        <p class="lede" style="margin-top:12px">
+          所以 Guard 先要一个基准：你在哪个国家。然后按该地区普通用户的时区范围、
+          常用语言、作息三段逐项比对，不一致的地方直接列出来。
+        </p>
+        <dl class="kv">
+          <dt>地区</dt><dd>11 个 · 美 / 加 / 英 / 德 / 日 / 韩 / 新 / 港 / 台 / 澳 / 大陆</dd>
+          <dt>比对</dt><dd>UTC 偏移区间 · 系统语言 · 作息三段</dd>
+          <dt>自动</dt><dd>按本机时区推断，并标注「推断」而非「已确认」</dd>
+        </dl>
+      </div>
+      <div>
+        <table class="compare" style="margin-top:0">
+          <thead><tr><th>维度</th><th>本机</th><th>声明：美国</th></tr></thead>
+          <tbody>
+            <tr><td>UTC 偏移</td><td class="mono">+8</td>
+              <td><span class="tag tag-risk">应为 -4 … -10</span></td></tr>
+            <tr><td>系统语言</td><td class="mono">zh-CN</td>
+              <td><span class="tag tag-risk">应为 en</span></td></tr>
+            <tr><td>活跃时段</td><td class="mono">13:00–15:00</td>
+              <td><span class="tag tag-warn">当地 00:00–03:00</span></td></tr>
+            <tr><td>综合结论</td><td colspan="2">
+              <span class="tag tag-risk">高风险</span>
+              <span class="muted" style="font-size:12px">时区与语言同时偏离，只换代理没用</span></td></tr>
+          </tbody>
+        </table>
+        <p class="lede" style="font-size:12px;margin-top:12px;color:var(--ink-3)">
+          示例：一个声称在加州、实际在 UTC+8 中文环境下工作的账号。
+        </p>
       </div>
     </div>
   </div>
@@ -244,8 +289,8 @@
         <a class="btn btn-ghost" style="margin-top:20px" href="guard.html#behavior">看它怎么算</a>
       </div>
       <div class="shot">
-        <img src="assets/img/app-behavior.png" alt="行为特征页面：24 小时 token 分布与作息评估" width="2880" height="2240">
-        <div class="shot-cap"><span class="dot"></span>行为特征 · 24 小时分布 · 作息一致性</div>
+        <img src="assets/img/app-behavior.png" alt="行为特征页面：声明美国后，本机活跃时段换算成美东凌晨" width="2880" height="2240">
+        <div class="shot-cap"><span class="dot"></span>同一台机器换算到美东：峰值落在当地 00:00–03:00</div>
       </div>
     </div>
   </div>
@@ -265,7 +310,7 @@
         <p class="desc">本地监测与环境自检，一个人一台机器够用。</p>
         <ul>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>网卡级监测与三态判定</li>
-          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>20 项环境自检，24 小时自动复检可关</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>21 项环境自检 + 11 个地区基线</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>token 时段与作息评估</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>Claude Code / Codex / Gemini 三端</li>
         </ul>
@@ -277,7 +322,7 @@
         <div class="amount"><b>内测</b><span>按席位 · 申请制</span></div>
         <p class="desc">独立虚拟机隔离，适合敏感仓库与不可信依赖。</p>
         <ul>
-          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>每次会话一台独立虚拟机</li>
+          <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>每次会话一台当地虚拟机（时区/语言/出口）</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>与宿主零共享，结束即销毁</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>出口与 DNS 受控，按任务授权</li>
           <li><svg viewBox="0 0 20 20"><path d="M4 10.5l3.6 3.6L16 5.8"/></svg>与 Guard 共用同一套判定口径</li>
@@ -314,6 +359,18 @@
         <div class="a">Claude Code、Codex、Gemini CLI 已适配。监测本身与客户端无关，
           看的是全部进程；「适配」指的是配置位置、环境变量键、官方端点和自检文案。
           新增一款只需要加一份档案文件。</div>
+      </details>
+      <details>
+        <summary>一定要选地区吗？不选会怎样？</summary>
+        <div class="a">不选就是「自动」：按本机时区推断一个地区。这能发现语言与时区互相矛盾的机器，
+          但推断本身不能证明你声明过什么，界面会明确标注来源是「按本机推断」。
+          要判断「像不像当地人」，必须先声明。</div>
+      </details>
+      <details>
+        <summary>选了美国，是不是得把系统时区也改成美国？</summary>
+        <div class="a">看你想要什么。只改代理、不改时区，平台侧仍然是「美国 IP + 中国时区」的组合，
+          Guard 会把这一项标出来。真要对齐，有三条路：改本机时区与语言（影响日常使用）、
+          用 Airlock 起一台当地机器（推荐）、或者接受这项风险并只做其余对齐。</div>
       </details>
       <details>
         <summary>Airlock 和 Guard 是什么关系？</summary>

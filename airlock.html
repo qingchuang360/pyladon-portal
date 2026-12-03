@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pyladon Airlock · AI 隔离舱</title>
 <meta name="description" content="Pyladon Airlock：每次会话一台当地虚拟机，时区、语言、出口随地区设定，结束即销毁，与宿主零共享。为需要稳定地区环境的账号准备。">
-<link rel="stylesheet" href="assets/style.css?v=0.11.1">
+<link rel="stylesheet" href="assets/style.css?v=0.11.2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d75'/%3E%3Cpath d='M16 7l7 3v6.4c0 4.3-2.9 7.1-7 8.6-4.1-1.5-7-4.3-7-8.6V10l7-3z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -26,9 +26,41 @@
     <div class="top-act">
       <a class="btn gh" href="https://github.com/qingchuang360/pyladon-guard" target="_blank" rel="noopener" aria-label="GitHub 仓库：pyladon-guard" title="GitHub · pyladon-guard"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
       <a class="btn btn-pri btn-sm" href="#apply">申请内测</a>
+      <button class="burger" id="burger" aria-label="打开菜单"
+              aria-expanded="false" aria-controls="mnav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
+
+<div class="mnav" id="mnav">
+  <div class="mnav-scrim" data-close></div>
+  <nav class="mnav-panel" tabindex="-1" aria-label="站点导航">
+    <div class="mnav-top">
+      <span class="mnav-brand">Pyladon <b>Guard</b></span>
+      <button class="mnav-x" data-close aria-label="关闭菜单">×</button>
+    </div>
+
+    <div class="mnav-g">产品</div>
+    <a href="guard.html">Pyladon Guard<span class="mnav-tag">免费</span></a>
+    <a href="airlock.html">Pyladon Airlock<span class="mnav-tag">内测</span></a>
+
+    <div class="mnav-g">了解</div>
+    <a href="index.html#region">地区基线</a>
+    <a href="index.html#features">能力</a>
+    <a href="index.html#how">原理</a>
+    <a href="index.html#price">定价</a>
+    <a href="index.html#faq">问答</a>
+
+    <div class="mnav-g">其他</div>
+    <a href="https://github.com/qingchuang360/pyladon-guard" target="_blank" rel="noopener">GitHub 仓库<span class="mnav-tag">↗</span></a>
+
+    <div class="mnav-cta">
+      <a class="btn btn-pri" href="https://github.com/qingchuang360/pyladon-guard/releases/latest" target="_blank" rel="noopener">免费下载</a>
+    </div>
+  </nav>
+</div>
 
 <main>
 
@@ -244,13 +276,13 @@
     </div>
     <div class="foot-btm">
       <span>© 2026 Pyladon</span>
-      <span class="site-ver">build 2026-12-02 · v0.11.1</span>
+      <span class="site-ver">build 2026-12-04 · v0.11.2</span>
       <span class="grow"></span>
       <span>pyladon.com</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/app.js?v=0.11.1"></script>
+<script src="assets/app.js?v=0.11.2"></script>
 </body>
 </html>

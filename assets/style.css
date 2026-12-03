@@ -120,6 +120,59 @@ ul{margin:0;padding:0;list-style:none}
 .btn.gh:active{transform:translateY(1px)}
 .btn.gh svg{width:17px;height:17px;fill:currentColor;stroke:none}
 
+/* ── 汉堡菜单（仅小屏） ───────────────────────────── */
+.burger{
+  display:none;width:34px;height:34px;padding:0;border:0;border-radius:9px;
+  background:transparent;color:var(--ink-2);cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.burger:hover{background:rgba(22,24,29,.06);color:var(--ink)}
+.burger span{display:block;width:16px;height:1.6px;border-radius:1px;
+  background:currentColor;transition:transform .2s ease,opacity .15s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+
+.mnav{
+  position:fixed;inset:0;z-index:90;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s ease,visibility 0s .2s;
+}
+.mnav.open{opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .2s ease,visibility 0s 0s}
+.mnav-scrim{position:absolute;inset:0;background:rgba(16,18,22,.44)}
+.mnav-panel{
+  position:absolute;top:0;right:0;bottom:0;width:min(322px,86vw);
+  background:var(--card);border-left:1px solid var(--line);
+  padding:14px 18px 26px;display:flex;flex-direction:column;
+  overflow-y:auto;transform:translateX(100%);
+  transition:transform .26s cubic-bezier(.22,.7,.3,1);
+  box-shadow:-12px 0 40px rgba(22,24,29,.12);
+}
+.mnav.open .mnav-panel{transform:none}
+.mnav-panel:focus{outline:none}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;
+  padding:2px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mnav-brand{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+.mnav-brand b{color:var(--brand);font-weight:650}
+.mnav-x{width:30px;height:30px;border:0;border-radius:8px;background:transparent;
+  color:var(--ink-3);font-size:20px;line-height:1;cursor:pointer}
+.mnav-x:hover{background:rgba(22,24,29,.06);color:var(--ink)}
+.mnav-g{margin:16px 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:550}
+.mnav-panel > a{
+  display:flex;align-items:center;gap:8px;padding:10px 2px;
+  font-size:14.5px;color:var(--ink);border-bottom:1px solid var(--line-2);
+}
+.mnav-panel > a:active{background:var(--bg)}
+.mnav-panel > a:focus{outline:none}
+.mnav-panel > a:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;border-radius:8px}
+.mnav-tag{margin-left:auto;font-size:11px;color:var(--ink-3);
+  background:#f4f5f7;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.mnav-cta{margin-top:auto;padding-top:20px}
+.mnav-cta .btn{width:100%}
+body.nav-open{overflow:hidden}
+
 /* ── 通用块 ───────────────────────────────────────── */
 .sec{padding:92px 0}
 .sec.tight{padding:64px 0}
@@ -341,6 +394,13 @@ h2.h{font-size:clamp(24px,3vw,33px);margin-top:12px}
 @media (max-width:720px){
   :root{--pad:20px}
   .nav,.top-act .btn-quiet{display:none}
+  .burger{display:inline-flex}
+  .top-act .btn.gh{display:none}
+  /* 小屏腾空间：去掉 " / Guard"、按钮收窄，保证汉堡不被挤掉 */
+  .brand .sep,.brand .sub{display:none}
+  .top .wrap{gap:10px}
+  .top-act{gap:6px;flex:0 0 auto}
+  .top-act .btn-pri{height:32px;padding:0 12px;font-size:12.5px}
   .sec{padding:64px 0}
   .grid3{grid-template-columns:1fr}
   .top .wrap{gap:12px}

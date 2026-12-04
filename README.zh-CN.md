@@ -90,6 +90,31 @@ GitHub Pages 的自定义域名证书由 GitHub 签发。如果 DNS 在 Cloudfla
 - **保留 Cloudflare 代理**，在 CF 后台开 `Always Use HTTPS`，并给 HTML 设
   `Cache-Control: max-age=0, must-revalidate` 的 Cache Rule
 
+### 证书卡住时（实测有效）
+
+关了代理、DNS 也正确（A 与 AAAA 都指向 185.199.108-111.153 / 2606:50c0:8000::153 一带），
+证书仍然可能卡在验证，状态一直是 `https_certificate: null`，`https_enforced` 开不了。
+实测等了 7 小时也没动静。
+
+**解决办法：把 custom domain 移除，再重新绑定**，强制重走一遍验证。
+
+```bash
+# 1) 清空
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"cname":"","build_type":"legacy"}' \
+  https://api.github.com/repos/<owner>/<repo>/pages
+# 2) 等几秒再绑回
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"cname":"pyladon.com","build_type":"legacy"}' \
+  https://api.github.com/repos/<owner>/<repo>/pages
+# 3) 查状态，出现 approved 就能开 enforced
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"cname":"pyladon.com","https_enforced":true,"build_type":"legacy"}' \
+  https://api.github.com/repos/<owner>/<repo>/pages
+```
+
+我们这一次是重新绑定后**立刻**变成 `approved`，10 秒内 HTTPS 就能打开了。
+
 ## 三个仓库的关系
 
 | 仓库 | 对应 | 说明 |
